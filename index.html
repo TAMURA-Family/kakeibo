@@ -34,30 +34,31 @@
 
     body {
       margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Hiragino Kaku Gothic ProN", sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
       background-color: var(--bg);
       color: var(--text);
       padding-top: var(--safe-top);
-      padding-bottom: calc(84px + var(--safe-bottom));
+      padding-bottom: calc(88px + var(--safe-bottom));
     }
 
+    /* Header */
     .header {
       position: sticky;
       top: 0;
       background: rgba(250, 249, 246, 0.92);
-      backdrop-filter: blur(10px);
-      padding: 14px 18px 10px;
+      backdrop-filter: blur(12px);
+      padding: 16px 20px 12px;
       display: flex;
       justify-content: space-between;
       align-items: center;
       z-index: 10;
-      border-bottom: 1px solid rgba(0, 0, 0, 0.04);
     }
 
     .header-title {
       font-size: 20px;
-      font-weight: 700;
+      font-weight: 800;
       margin: 0;
+      letter-spacing: -0.02em;
     }
 
     .period-badge {
@@ -65,28 +66,29 @@
       font-weight: 600;
       color: var(--primary);
       background: var(--primary-light);
-      padding: 5px 10px;
+      padding: 5px 11px;
       border-radius: 999px;
     }
 
     .container {
-      max-width: 520px;
+      max-width: 480px;
       margin: 0 auto;
-      padding: 16px;
+      padding: 6px 16px 16px;
     }
 
+    /* Cards */
     .card {
       background: var(--card);
-      border-radius: 18px;
-      padding: 16px;
-      margin-bottom: 12px;
-      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.03);
-      border: 1px solid rgba(0, 0, 0, 0.04);
+      border-radius: 20px;
+      padding: 18px;
+      margin-bottom: 14px;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.035);
+      border: 1px solid rgba(0, 0, 0, 0.03);
     }
 
     .cat-card {
       cursor: pointer;
-      transition: transform 0.1s ease;
+      transition: transform 0.12s ease, box-shadow 0.12s ease;
     }
 
     .cat-card:active {
@@ -97,19 +99,19 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 10px;
+      margin-bottom: 12px;
     }
 
     .cat-info {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 12px;
     }
 
     .cat-icon {
-      width: 42px;
-      height: 42px;
-      border-radius: 12px;
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
       background: var(--primary-light);
       display: flex;
       align-items: center;
@@ -120,12 +122,12 @@
     .cat-name {
       font-size: 16px;
       font-weight: 700;
+      margin-bottom: 2px;
     }
 
     .cat-sub {
       font-size: 12px;
       color: var(--muted);
-      margin-top: 2px;
     }
 
     .cat-remain-wrap {
@@ -135,12 +137,14 @@
     .cat-remain-label {
       font-size: 11px;
       color: var(--muted);
+      margin-bottom: 1px;
     }
 
     .cat-remain {
-      font-size: 20px;
+      font-size: 21px;
       font-weight: 800;
       color: var(--primary);
+      letter-spacing: -0.02em;
     }
 
     .cat-remain.over {
@@ -149,8 +153,8 @@
 
     .progress-track {
       width: 100%;
-      height: 8px;
-      background: #F3F4F6;
+      height: 9px;
+      background: #F1F5F9;
       border-radius: 999px;
       overflow: hidden;
     }
@@ -166,751 +170,4 @@
       background: var(--danger);
     }
 
-    /* Navigation */
-    .bottom-nav {
-      position: fixed;
-      bottom: 0;
-      left: 0;
-      right: 0;
-      background: rgba(255, 255, 255, 0.96);
-      backdrop-filter: blur(12px);
-      border-top: 1px solid var(--border);
-      display: flex;
-      justify-content: space-around;
-      align-items: center;
-      padding: 8px 12px calc(10px + var(--safe-bottom));
-      z-index: 30;
-    }
-
-    .nav-btn {
-      background: none;
-      border: none;
-      color: var(--muted);
-      font-size: 11px;
-      font-weight: 600;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 3px;
-      padding: 4px 12px;
-      cursor: pointer;
-    }
-
-    .nav-btn.active {
-      color: var(--primary);
-    }
-
-    .nav-btn span.icon {
-      font-size: 20px;
-    }
-
-    .fab-btn {
-      background: var(--primary);
-      color: #fff;
-      border: none;
-      border-radius: 999px;
-      padding: 12px 22px;
-      font-size: 15px;
-      font-weight: 700;
-      box-shadow: 0 4px 14px rgba(45, 138, 110, 0.35);
-      cursor: pointer;
-    }
-
-    .fab-btn:active {
-      transform: scale(0.96);
-    }
-
-    /* Views */
-    .view {
-      display: none;
-    }
-    .view.active {
-      display: block;
-    }
-
-    /* Period Switcher */
-    .period-switcher {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      background: var(--card);
-      border-radius: 14px;
-      padding: 10px 14px;
-      margin-bottom: 12px;
-      border: 1px solid rgba(0, 0, 0, 0.04);
-    }
-
-    .period-switcher button {
-      background: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      width: 34px;
-      height: 34px;
-      font-size: 16px;
-      cursor: pointer;
-    }
-
-    .filter-row {
-      display: flex;
-      gap: 6px;
-      overflow-x: auto;
-      padding-bottom: 8px;
-      margin-bottom: 8px;
-    }
-
-    .chip {
-      border: 1px solid var(--border);
-      background: #fff;
-      color: var(--text);
-      padding: 6px 12px;
-      border-radius: 999px;
-      font-size: 13px;
-      font-weight: 600;
-      white-space: nowrap;
-      cursor: pointer;
-    }
-
-    .chip.active {
-      background: var(--primary);
-      color: #fff;
-      border-color: var(--primary);
-    }
-
-    .tx-item {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 12px 0;
-      border-bottom: 1px solid #F3F4F6;
-      cursor: pointer;
-    }
-
-    .tx-item:last-child {
-      border-bottom: none;
-    }
-
-    .tx-left {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .tx-title {
-      font-size: 15px;
-      font-weight: 600;
-    }
-
-    .tx-meta {
-      font-size: 12px;
-      color: var(--muted);
-      margin-top: 2px;
-    }
-
-    .tx-amount {
-      font-size: 16px;
-      font-weight: 700;
-    }
-
-    /* Bottom Sheet Modal */
-    .overlay {
-      position: fixed;
-      inset: 0;
-      background: rgba(0, 0, 0, 0.4);
-      display: none;
-      align-items: flex-end;
-      justify-content: center;
-      z-index: 50;
-    }
-
-    .overlay.open {
-      display: flex;
-    }
-
-    .sheet {
-      background: #fff;
-      width: 100%;
-      max-width: 520px;
-      border-radius: 24px 24px 0 0;
-      padding: 18px 18px calc(20px + var(--safe-bottom));
-      max-height: 92vh;
-      overflow-y: auto;
-    }
-
-    .sheet-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 14px;
-    }
-
-    .sheet-title {
-      font-size: 17px;
-      font-weight: 700;
-      margin: 0;
-    }
-
-    .close-btn {
-      background: #F3F4F6;
-      border: none;
-      width: 30px;
-      height: 30px;
-      border-radius: 999px;
-      font-size: 16px;
-      cursor: pointer;
-    }
-
-    .amount-display {
-      background: var(--bg);
-      border-radius: 14px;
-      padding: 14px 16px;
-      text-align: right;
-      font-size: 30px;
-      font-weight: 800;
-      margin-bottom: 12px;
-      letter-spacing: 0.5px;
-    }
-
-    .cat-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 8px;
-      margin-bottom: 12px;
-    }
-
-    .cat-select-btn {
-      border: 1.5px solid var(--border);
-      background: #fff;
-      border-radius: 12px;
-      padding: 10px;
-      font-size: 14px;
-      font-weight: 600;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      cursor: pointer;
-    }
-
-    .cat-select-btn.selected {
-      border-color: var(--primary);
-      background: var(--primary-light);
-      color: var(--primary);
-    }
-
-    .form-row {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-      margin-bottom: 12px;
-    }
-
-    .input-field {
-      width: 100%;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 10px 12px;
-      font-size: 14px;
-      background: #fff;
-    }
-
-    .payer-toggle {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-    }
-
-    .payer-btn {
-      border: 1.5px solid var(--border);
-      background: #fff;
-      border-radius: 10px;
-      padding: 9px;
-      font-size: 14px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .payer-btn.selected {
-      border-color: var(--primary);
-      background: var(--primary-light);
-      color: var(--primary);
-    }
-
-    .keypad {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-      margin-bottom: 12px;
-    }
-
-    .key-btn {
-      background: #F3F4F6;
-      border: none;
-      border-radius: 12px;
-      padding: 13px;
-      font-size: 20px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .key-btn:active {
-      background: #E5E7EB;
-    }
-
-    .submit-btn {
-      width: 100%;
-      background: var(--primary);
-      color: #fff;
-      border: none;
-      border-radius: 14px;
-      padding: 14px;
-      font-size: 16px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .delete-btn {
-      width: 100%;
-      background: var(--danger-light);
-      color: var(--danger);
-      border: none;
-      border-radius: 14px;
-      padding: 12px;
-      font-size: 14px;
-      font-weight: 700;
-      margin-top: 8px;
-      cursor: pointer;
-    }
-
-    .empty-msg {
-      text-align: center;
-      color: var(--muted);
-      padding: 28px 10px;
-      font-size: 14px;
-    }
-
-    .setting-label {
-      display: block;
-      font-size: 13px;
-      font-weight: 700;
-      margin-bottom: 6px;
-    }
-
-    .setting-help {
-      font-size: 12px;
-      color: var(--muted);
-      margin-top: 6px;
-      line-height: 1.5;
-    }
-  </style>
-</head>
-<body>
-
-  <header class="header">
-    <h1 class="header-title">ふたりの家計簿</h1>
-    <div id="headerPeriod" class="period-badge">--/-- 〜 --/--</div>
-  </header>
-
-  <main class="container">
-    <!-- Home View (Categories Only) -->
-    <section id="view-home" class="view active">
-      <div id="categoryList"></div>
-    </section>
-
-    <!-- History View -->
-    <section id="view-history" class="view">
-      <div class="period-switcher">
-        <button id="prevPeriodBtn" aria-label="前の期間">‹</button>
-        <div id="historyPeriodLabel" style="font-weight:700;font-size:15px;">--</div>
-        <button id="nextPeriodBtn" aria-label="次の期間">›</button>
-      </div>
-      <div class="filter-row" id="historyFilterRow"></div>
-      <div class="card">
-        <div id="historySummary" style="font-size:13px;color:var(--muted);margin-bottom:8px;"></div>
-        <div id="historyList"></div>
-      </div>
-    </section>
-
-    <!-- Settings View -->
-    <section id="view-settings" class="view">
-      <div class="card">
-        <label class="setting-label">予算の編集（毎月25日リセット）</label>
-        <div id="budgetInputs"></div>
-        <button class="submit-btn" style="margin-top:10px;" onclick="saveBudgets()">予算を保存</button>
-      </div>
-      <div class="card">
-        <label class="setting-label">データの初期化・バックアップ</label>
-        <p class="setting-help">現在この端末のブラウザ（localStorage）に自動保存されています。</p>
-        <button class="delete-btn" onclick="exportCsv()">CSVで書き出す</button>
-      </div>
-    </section>
-  </main>
-
-  <!-- Bottom Navigation -->
-  <nav class="bottom-nav">
-    <button class="nav-btn active" data-view="home" onclick="switchView('home')">
-      <span class="icon">🏠</span>
-      <span>ホーム</span>
-    </button>
-    <button class="fab-btn" onclick="openExpenseModal()">＋ 支出</button>
-    <button class="nav-btn" data-view="history" onclick="switchView('history')">
-      <span class="icon">📋</span>
-      <span>履歴</span>
-    </button>
-    <button class="nav-btn" data-view="settings" onclick="switchView('settings')">
-      <span class="icon">⚙️</span>
-      <span>設定</span>
-    </button>
-  </nav>
-
-  <!-- Expense Bottom Sheet -->
-  <div id="expenseOverlay" class="overlay" onclick="if(event.target===this) closeExpenseModal()">
-    <div class="sheet">
-      <div class="sheet-header">
-        <h2 id="modalTitle" class="sheet-title">支出を入力</h2>
-        <button class="close-btn" onclick="closeExpenseModal()">×</button>
-      </div>
-
-      <div id="amountDisplay" class="amount-display">¥0</div>
-
-      <div id="modalCatGrid" class="cat-grid"></div>
-
-      <div class="form-row">
-        <input type="date" id="expenseDate" class="input-field" />
-        <div class="payer-toggle">
-          <button type="button" class="payer-btn selected" data-payer="亮介" onclick="selectPayer('亮介')">亮介</button>
-          <button type="button" class="payer-btn" data-payer="紗衣" onclick="selectPayer('紗衣')">紗衣</button>
-        </div>
-      </div>
-
-      <input type="text" id="expenseMemo" class="input-field" placeholder="メモ（例：スーパー、ドラッグストア）" style="margin-bottom:12px;" />
-
-      <div class="keypad">
-        <button class="key-btn" onclick="pressKey('7')">7</button>
-        <button class="key-btn" onclick="pressKey('8')">8</button>
-        <button class="key-btn" onclick="pressKey('9')">9</button>
-        <button class="key-btn" onclick="pressKey('4')">4</button>
-        <button class="key-btn" onclick="pressKey('5')">5</button>
-        <button class="key-btn" onclick="pressKey('6')">6</button>
-        <button class="key-btn" onclick="pressKey('1')">1</button>
-        <button class="key-btn" onclick="pressKey('2')">2</button>
-        <button class="key-btn" onclick="pressKey('3')">3</button>
-        <button class="key-btn" onclick="pressKey('00')">00</button>
-        <button class="key-btn" onclick="pressKey('0')">0</button>
-        <button class="key-btn" onclick="pressKey('del')">⌫</button>
-      </div>
-
-      <button class="submit-btn" onclick="saveExpense()">保存する</button>
-      <button id="deleteTxBtn" class="delete-btn" style="display:none;" onclick="deleteExpense()">この記録を削除する</button>
-    </div>
-  </div>
-
-  <script>
-    const DEFAULT_CATEGORIES = [
-      { id: 'food', name: '食費', icon: '🛒', budget: 60000 },
-      { id: 'consumables', name: '消耗品', icon: '🧻', budget: 20000 },
-      { id: 'mei', name: '萌衣ちゃん用', icon: '👧', budget: 20000 },
-      { id: 'entertainment', name: '娯楽費', icon: '🍽️', budget: 12000 }
-    ];
-
-    const STORAGE_KEY_TX = 'kakeibo_tx_v2';
-    const STORAGE_KEY_CAT = 'kakeibo_cat_v2';
-
-    let categories = JSON.parse(localStorage.getItem(STORAGE_KEY_CAT)) || DEFAULT_CATEGORIES;
-    let transactions = JSON.parse(localStorage.getItem(STORAGE_KEY_TX)) || [];
-
-    // Ensure today's date string in local timezone (YYYY-MM-DD)
-    function getTodayStr() {
-      const d = new Date();
-      const y = d.getFullYear();
-      const m = String(d.getMonth() + 1).padStart(2, '0');
-      const day = String(d.getDate()).padStart(2, '0');
-      return `${y}-${m}-${day}`;
-    }
-
-    // 25th reset cycle calculation
-    function getCycleForDate(dateObj, offset = 0) {
-      let y = dateObj.getFullYear();
-      let m = dateObj.getMonth(); // 0-indexed
-      if (dateObj.getDate() < 25) {
-        m -= 1;
-      }
-      m += offset;
-      const start = new Date(y, m, 25);
-      const end = new Date(y, m + 1, 24);
-      return { start, end };
-    }
-
-    function fmtYmd(d) {
-      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
-    }
-
-    function fmtShort(d) {
-      return `${d.getMonth() + 1}/${d.getDate()}`;
-    }
-
-    function inCycle(dateStr, cycle) {
-      return dateStr >= fmtYmd(cycle.start) && dateStr <= fmtYmd(cycle.end);
-    }
-
-    let historyOffset = 0;
-    let historyFilter = 'all';
-
-    // Modal state
-    let editingTxId = null;
-    let amountStr = '0';
-    let selectedCatId = categories[0].id;
-    let selectedPayer = '亮介';
-
-    function switchView(name) {
-      document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
-      document.getElementById('view-' + name).classList.add('active');
-      document.querySelectorAll('.nav-btn').forEach(b => {
-        b.classList.toggle('active', b.dataset.view === name);
-      });
-      if (name === 'home') renderHome();
-      if (name === 'history') renderHistory();
-      if (name === 'settings') renderSettings();
-    }
-
-    function renderHome() {
-      const cycle = getCycleForDate(new Date(), 0);
-      document.getElementById('headerPeriod').textContent = `${fmtShort(cycle.start)} 〜 ${fmtShort(cycle.end)}`;
-
-      const list = document.getElementById('categoryList');
-      list.innerHTML = '';
-
-      categories.forEach(cat => {
-        const spent = transactions
-          .filter(t => t.categoryId === cat.id && inCycle(t.date, cycle))
-          .reduce((sum, t) => sum + t.amount, 0);
-        const remain = cat.budget - spent;
-        const pct = cat.budget > 0 ? Math.min(100, Math.round((spent / cat.budget) * 100)) : 0;
-        const isOver = remain < 0;
-
-        const el = document.createElement('div');
-        el.className = 'card cat-card';
-        el.onclick = () => openExpenseModal(cat.id);
-        el.innerHTML = `
-          <div class="cat-top">
-            <div class="cat-info">
-              <div class="cat-icon">${cat.icon}</div>
-              <div>
-                <div class="cat-name">${cat.name}</div>
-                <div class="cat-sub">予算 ¥${cat.budget.toLocaleString()} / 使用 ¥${spent.toLocaleString()}</div>
-              </div>
-            </div>
-            <div class="cat-remain-wrap">
-              <div class="cat-remain-label">${isOver ? 'オーバー' : '残り'}</div>
-              <div class="cat-remain ${isOver ? 'over' : ''}">¥${remain.toLocaleString()}</div>
-            </div>
-          </div>
-          <div class="progress-track">
-            <div class="progress-bar ${isOver ? 'over' : ''}" style="width:${pct}%"></div>
-          </div>
-        `;
-        list.appendChild(el);
-      });
-    }
-
-    function renderHistory() {
-      const cycle = getCycleForDate(new Date(), historyOffset);
-      document.getElementById('historyPeriodLabel').textContent =
-        `${cycle.start.getFullYear()}/${fmtShort(cycle.start)} 〜 ${fmtShort(cycle.end)}`;
-
-      const filterRow = document.getElementById('historyFilterRow');
-      filterRow.innerHTML = `<button class="chip ${historyFilter === 'all' ? 'active' : ''}" onclick="setFilter('all')">すべて</button>` +
-        categories.map(c => `<button class="chip ${historyFilter === c.id ? 'active' : ''}" onclick="setFilter('${c.id}')">${c.icon} ${c.name}</button>`).join('');
-
-      const items = transactions
-        .filter(t => inCycle(t.date, cycle))
-        .filter(t => historyFilter === 'all' || t.categoryId === historyFilter)
-        .sort((a, b) => b.date.localeCompare(a.date) || b.id - a.id);
-
-      const total = items.reduce((sum, t) => sum + t.amount, 0);
-      document.getElementById('historySummary').textContent = `表示中の合計：¥${total.toLocaleString()}（${items.length}件）`;
-
-      const list = document.getElementById('historyList');
-      if (items.length === 0) {
-        list.innerHTML = `<div class="empty-msg">この期間の記録はありません</div>`;
-        return;
-      }
-
-      list.innerHTML = items.map(t => {
-        const cat = categories.find(c => c.id === t.categoryId) || { icon: '💸', name: '不明' };
-        return `
-          <div class="tx-item" onclick="editExpense(${t.id})">
-            <div class="tx-left">
-              <div class="cat-icon" style="width:36px;height:36px;font-size:18px;">${cat.icon}</div>
-              <div>
-                <div class="tx-title">${t.memo || cat.name}</div>
-                <div class="tx-meta">${t.date} ・ ${t.payer}</div>
-              </div>
-            </div>
-            <div class="tx-amount">¥${t.amount.toLocaleString()}</div>
-          </div>
-        `;
-      }).join('');
-    }
-
-    function setFilter(id) {
-      historyFilter = id;
-      renderHistory();
-    }
-
-    document.getElementById('prevPeriodBtn').onclick = () => {
-      historyOffset -= 1;
-      renderHistory();
-    };
-    document.getElementById('nextPeriodBtn').onclick = () => {
-      historyOffset += 1;
-      renderHistory();
-    };
-
-    function renderSettings() {
-      const wrap = document.getElementById('budgetInputs');
-      wrap.innerHTML = categories.map(c => `
-        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;">
-          <span style="font-size:14px;font-weight:600;">${c.icon} ${c.name}</span>
-          <input type="number" class="input-field" style="width:130px;text-align:right;" id="budget-${c.id}" value="${c.budget}" />
-        </div>
-      `).join('');
-    }
-
-    function saveBudgets() {
-      categories.forEach(c => {
-        const val = parseInt(document.getElementById('budget-' + c.id).value, 10);
-        if (!isNaN(val) && val >= 0) c.budget = val;
-      });
-      localStorage.setItem(STORAGE_KEY_CAT, JSON.stringify(categories));
-      alert('予算を保存しました');
-      renderHome();
-    }
-
-    function exportCsv() {
-      const header = '日付,カテゴリ,金額,支払った人,メモ\n';
-      const rows = transactions.map(t => {
-        const cat = categories.find(c => c.id === t.categoryId)?.name || '';
-        return `${t.date},${cat},${t.amount},${t.payer},"${(t.memo || '').replace(/"/g, '""')}"`;
-      }).join('\n');
-      const blob = new Blob(['\uFEFF' + header + rows], { type: 'text/csv;charset=utf-8;' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = `kakeibo_${getTodayStr()}.csv`;
-      a.click();
-      URL.revokeObjectURL(url);
-    }
-
-    function renderModalCategories() {
-      const grid = document.getElementById('modalCatGrid');
-      grid.innerHTML = categories.map(c => `
-        <button type="button" class="cat-select-btn ${c.id === selectedCatId ? 'selected' : ''}" onclick="selectCat('${c.id}')">
-          <span>${c.icon}</span><span>${c.name}</span>
-        </button>
-      `).join('');
-    }
-
-    function selectCat(id) {
-      selectedCatId = id;
-      renderModalCategories();
-    }
-
-    function selectPayer(payer) {
-      selectedPayer = payer;
-      document.querySelectorAll('.payer-btn').forEach(b => {
-        b.classList.toggle('selected', b.dataset.payer === payer);
-      });
-    }
-
-    function pressKey(k) {
-      if (k === 'del') {
-        amountStr = amountStr.length > 1 ? amountStr.slice(0, -1) : '0';
-      } else {
-        if (amountStr === '0') {
-          amountStr = k === '00' ? '0' : k;
-        } else if (amountStr.length < 7) {
-          amountStr += k;
-        }
-      }
-      document.getElementById('amountDisplay').textContent = '¥' + parseInt(amountStr, 10).toLocaleString();
-    }
-
-    function openExpenseModal(catId = null) {
-      editingTxId = null;
-      amountStr = '0';
-      selectedCatId = catId || categories[0].id;
-      document.getElementById('modalTitle').textContent = '支出を入力';
-      document.getElementById('amountDisplay').textContent = '¥0';
-      document.getElementById('expenseDate').value = getTodayStr(); // Always defaults to today
-      document.getElementById('expenseMemo').value = '';
-      document.getElementById('deleteTxBtn').style.display = 'none';
-      selectPayer('亮介');
-      renderModalCategories();
-      document.getElementById('expenseOverlay').classList.add('open');
-    }
-
-    function editExpense(id) {
-      const tx = transactions.find(t => t.id === id);
-      if (!tx) return;
-      editingTxId = id;
-      amountStr = String(tx.amount);
-      selectedCatId = tx.categoryId;
-      document.getElementById('modalTitle').textContent = '支出を編集';
-      document.getElementById('amountDisplay').textContent = '¥' + tx.amount.toLocaleString();
-      document.getElementById('expenseDate').value = tx.date;
-      document.getElementById('expenseMemo').value = tx.memo || '';
-      document.getElementById('deleteTxBtn').style.display = 'block';
-      selectPayer(tx.payer);
-      renderModalCategories();
-      document.getElementById('expenseOverlay').classList.add('open');
-    }
-
-    function closeExpenseModal() {
-      document.getElementById('expenseOverlay').classList.remove('open');
-    }
-
-    function saveExpense() {
-      const amount = parseInt(amountStr, 10);
-      if (!amount || amount <= 0) {
-        alert('金額を入力してください');
-        return;
-      }
-      const date = document.getElementById('expenseDate').value || getTodayStr();
-      const memo = document.getElementById('expenseMemo').value.trim();
-
-      if (editingTxId) {
-        const idx = transactions.findIndex(t => t.id === editingTxId);
-        if (idx !== -1) {
-          transactions[idx] = { ...transactions[idx], categoryId: selectedCatId, amount, date, payer: selectedPayer, memo };
-        }
-      } else {
-        transactions.push({
-          id: Date.now(),
-          categoryId: selectedCatId,
-          amount,
-          date,
-          payer: selectedPayer,
-          memo
-        });
-      }
-
-      localStorage.setItem(STORAGE_KEY_TX, JSON.stringify(transactions));
-      closeExpenseModal();
-      renderHome();
-      renderHistory();
-    }
-
-    function deleteExpense() {
-      if (!editingTxId) return;
-      if (!confirm('この記録を削除しますか？')) return;
-      transactions = transactions.filter(t => t.id !== editingTxId);
-      localStorage.setItem(STORAGE_KEY_TX, JSON.stringify(transactions));
-      closeExpenseModal();
-      renderHome();
-      renderHistory();
-    }
-
-    renderHome();
-  </script>
-</body>
-</html>
+    /* Bottom Navigation */
