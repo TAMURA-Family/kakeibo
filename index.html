@@ -38,7 +38,7 @@
       background-color: var(--bg);
       color: var(--text);
       padding-top: var(--safe-top);
-      padding-bottom: calc(88px + var(--safe-bottom));
+      padding-bottom: calc(140px + var(--safe-bottom));
     }
 
     /* Header */
@@ -143,7 +143,7 @@
     .cat-remain {
       font-size: 21px;
       font-weight: 800;
-      color: var(--primary);
+      color: #111827; /* 黒字に変更 */
       letter-spacing: -0.02em;
     }
 
@@ -170,6 +170,35 @@
       background: var(--danger);
     }
 
+    /* Floating Add Button above Nav */
+    .fab-wrap {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: calc(74px + var(--safe-bottom));
+      display: flex;
+      justify-content: center;
+      pointer-events: none;
+      z-index: 31;
+    }
+
+    .fab-btn {
+      pointer-events: auto;
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      border-radius: 999px;
+      padding: 13px 28px;
+      font-size: 15px;
+      font-weight: 700;
+      box-shadow: 0 6px 18px rgba(45, 138, 110, 0.36);
+      cursor: pointer;
+    }
+
+    .fab-btn:active {
+      transform: scale(0.96);
+    }
+
     /* Bottom Navigation */
     .bottom-nav {
       position: fixed;
@@ -179,8 +208,8 @@
       background: rgba(255, 255, 255, 0.96);
       backdrop-filter: blur(12px);
       border-top: 1px solid rgba(0, 0, 0, 0.06);
-      display: flex;
-      justify-content: space-around;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
       align-items: center;
       padding: 8px 12px calc(10px + var(--safe-bottom));
       z-index: 30;
@@ -206,22 +235,6 @@
 
     .nav-btn span.icon {
       font-size: 20px;
-    }
-
-    .fab-btn {
-      background: var(--primary);
-      color: #fff;
-      border: none;
-      border-radius: 999px;
-      padding: 12px 24px;
-      font-size: 15px;
-      font-weight: 700;
-      box-shadow: 0 6px 16px rgba(45, 138, 110, 0.32);
-      cursor: pointer;
-    }
-
-    .fab-btn:active {
-      transform: scale(0.96);
     }
 
     /* Views */
@@ -314,6 +327,7 @@
     .tx-amount {
       font-size: 16px;
       font-weight: 700;
+      color: #111827;
     }
 
     /* Bottom Sheet Modal */
@@ -372,6 +386,7 @@
       text-align: right;
       font-size: 32px;
       font-weight: 800;
+      color: #111827;
       margin-bottom: 12px;
       letter-spacing: -0.01em;
     }
@@ -554,13 +569,17 @@
     </section>
   </main>
 
-  <!-- Bottom Navigation -->
+  <!-- Floating Add Button -->
+  <div class="fab-wrap">
+    <button class="fab-btn" onclick="openExpenseModal()">＋ 支出</button>
+  </div>
+
+  <!-- Bottom Navigation (3 items in one row) -->
   <nav class="bottom-nav">
     <button class="nav-btn active" data-view="home" onclick="switchView('home')">
       <span class="icon">🏠</span>
       <span>ホーム</span>
     </button>
-    <button class="fab-btn" onclick="openExpenseModal()">＋ 支出</button>
     <button class="nav-btn" data-view="history" onclick="switchView('history')">
       <span class="icon">📋</span>
       <span>履歴</span>
