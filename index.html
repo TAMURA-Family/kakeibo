@@ -282,6 +282,14 @@
 
     .nav-btn span.icon {
       font-size: 20px;
+      filter: grayscale(100%);
+      opacity: 0.55;
+      transition: filter 0.15s ease, opacity 0.15s ease;
+    }
+
+    .nav-btn.active span.icon {
+      filter: grayscale(0%);
+      opacity: 1;
     }
 
     /* Views */
