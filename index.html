@@ -438,16 +438,11 @@
       letter-spacing: -0.01em;
     }
 
-    /* カテゴリ枠自体を緑の線だけで囲む（中はクリア） */
     .cat-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
       gap: 8px;
       margin-bottom: 12px;
-      border: 1.5px solid var(--primary);
-      background: transparent;
-      border-radius: 14px;
-      padding: 8px;
     }
 
     .cat-select-btn {
@@ -488,15 +483,10 @@
       color: var(--text);
     }
 
-    /* 名前欄自体を青の線だけで囲む（中はクリア） */
     .payer-toggle {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 6px;
-      border: 1.5px solid #2563EB;
-      background: transparent;
-      border-radius: 12px;
-      padding: 4px;
     }
 
     .payer-btn {
@@ -510,12 +500,19 @@
       color: var(--text);
     }
 
-    /* 亮介・紗衣の選択中カラー（薄い青） */
+    /* 亮介の選択中カラー（薄い青） */
     .payer-btn.selected {
       border-color: #2563EB;
       background: #EFF6FF;
       color: #2563EB;
       font-weight: 800;
+    }
+
+    /* 紗衣の選択中カラー（薄いピンク） */
+    .payer-btn[data-payer="紗衣"].selected {
+      border-color: #EC4899;
+      background: #FDF2F8;
+      color: #DB2777;
     }
 
     /* カレンダー（日付入力欄）を黄色枠にする */
