@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-  <meta name="apple-mobile-web-app-title" content="田村家の家計簿" />
-  <title>田村家の家計簿</title>
+  <meta name="apple-mobile-web-app-title" content="ふたりの家計簿" />
+  <title>ふたりの家計簿</title>
   <style>
     :root {
       --bg: #FAF9F6;
@@ -54,11 +54,29 @@
       z-index: 10;
     }
 
+    .header-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
     .header-title {
       font-size: 20px;
       font-weight: 800;
       margin: 0;
       letter-spacing: -0.02em;
+    }
+
+    .sync-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 999px;
+      background: #9CA3AF;
+      display: inline-block;
+    }
+
+    .sync-dot.ok {
+      background: var(--primary);
     }
 
     .period-badge {
@@ -83,7 +101,7 @@
       padding: 18px;
       margin-bottom: 14px;
       box-shadow: 0 4px 16px rgba(0, 0, 0, 0.035);
-      border: 1px solid rgba(0, 0, 0, 0.03);
+      border: 1px solid rgba(0, 0, 0, 0.04);
     }
 
     .cat-card {
@@ -93,6 +111,24 @@
 
     .cat-card:active {
       transform: scale(0.985);
+    }
+
+    /* カテゴリ別のうっすら背景色 */
+    .cat-card[data-cat="food"] {
+      background: #F1F8F5;
+      border-color: #DCEFE7;
+    }
+    .cat-card[data-cat="consumables"] {
+      background: #F0F6FC;
+      border-color: #DAE8F7;
+    }
+    .cat-card[data-cat="mei"] {
+      background: #FEF9EC;
+      border-color: #F9ECC7;
+    }
+    .cat-card[data-cat="entertainment"] {
+      background: #F8F1FA;
+      border-color: #EEDCF2;
     }
 
     .cat-top {
@@ -112,11 +148,12 @@
       width: 44px;
       height: 44px;
       border-radius: 14px;
-      background: var(--primary-light);
+      background: rgba(255, 255, 255, 0.78);
       display: flex;
       align-items: center;
       justify-content: center;
       font-size: 22px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
     }
 
     .cat-name {
@@ -154,7 +191,7 @@
     .progress-track {
       width: 100%;
       height: 9px;
-      background: #F1F5F9;
+      background: rgba(255, 255, 255, 0.85);
       border-radius: 999px;
       overflow: hidden;
     }
@@ -166,11 +203,16 @@
       transition: width 0.25s ease;
     }
 
+    .cat-card[data-cat="food"] .progress-bar { background: #2D8A6E; }
+    .cat-card[data-cat="consumables"] .progress-bar { background: #3B82F6; }
+    .cat-card[data-cat="mei"] .progress-bar { background: #EAB308; }
+    .cat-card[data-cat="entertainment"] .progress-bar { background: #A855F7; }
+
     .progress-bar.over {
-      background: var(--danger);
+      background: var(--danger) !important;
     }
 
-    /* Floating Add Button above Nav (高さを上げて被りを解消) */
+    /* Floating Add Button above Nav */
     .fab-wrap {
       position: fixed;
       left: 0;
@@ -232,7 +274,6 @@
       transition: background-color 0.15s ease, color 0.15s ease;
     }
 
-    /* アクティブなタブの背景色と文字色を強調 */
     .nav-btn.active {
       background: var(--primary-light);
       color: var(--primary);
@@ -458,10 +499,11 @@
       color: var(--text);
     }
 
+    /* 亮介・紗衣の選択中カラー（青系） */
     .payer-btn.selected {
-      border-color: var(--primary);
-      background: var(--primary-light);
-      color: var(--primary);
+      border-color: #2563EB;
+      background: #EFF6FF;
+      color: #2563EB;
     }
 
     .keypad {
@@ -536,7 +578,10 @@
 <body>
 
   <header class="header">
-    <h1 class="header-title">田村家の家計簿</h1>
+    <div class="header-left">
+      <h1 class="header-title">ふたりの家計簿</h1>
+      <span id="syncDot" class="sync-dot" title="クラウド同期ステータス"></span>
+    </div>
     <div id="headerPeriod" class="period-badge">--/-- 〜 --/--</div>
   </header>
 
@@ -568,8 +613,8 @@
         <button class="submit-btn" style="margin-top:10px;" onclick="saveBudgets()">予算を保存</button>
       </div>
       <div class="card">
-        <label class="setting-label">データのバックアップ</label>
-        <p class="setting-help">現在この端末のブラウザに自動保存されています。</p>
+        <label class="setting-label">クラウド自動共有</label>
+        <p id="syncStatusText" class="setting-help">Firebase（Firestore）へ接続中...</p>
         <button class="delete-btn" onclick="exportCsv()">CSVで書き出す</button>
       </div>
     </section>
@@ -580,7 +625,7 @@
     <button class="fab-btn" onclick="openExpenseModal()">＋ 支出</button>
   </div>
 
-  <!-- Bottom Navigation (3 items in one row) -->
+  <!-- Bottom Navigation -->
   <nav class="bottom-nav">
     <button class="nav-btn active" data-view="home" onclick="switchView('home')">
       <span class="icon">🏠</span>
@@ -608,7 +653,7 @@
 
       <div id="modalCatGrid" class="cat-grid"></div>
 
-      <!-- 名前（左）・日付（右）の順 -->
+      <!-- 名前（左）・日付（右） -->
       <div class="form-row">
         <div class="payer-toggle">
           <button type="button" class="payer-btn selected" data-payer="亮介" onclick="selectPayer('亮介')">亮介</button>
@@ -639,7 +684,24 @@
     </div>
   </div>
 
+  <!-- Firebase SDK (compat) -->
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+
   <script>
+    const firebaseConfig = {
+      apiKey: "AIzaSyBDXhlevDvUfe4avtdPv_d-VugoIugQvNQ",
+      authDomain: "kakeibo-2207e.firebaseapp.com",
+      projectId: "kakeibo-2207e",
+      storageBucket: "kakeibo-2207e.firebasestorage.app",
+      messagingSenderId: "241236137769",
+      appId: "1:241236137769:web:1dcb102ae0bab8522d4938",
+      measurementId: "G-023S0EGPLQ"
+    };
+
+    firebase.initializeApp(firebaseConfig);
+    const db = firebase.firestore();
+
     const DEFAULT_CATEGORIES = [
       { id: 'food', name: '食費', icon: '🛒', budget: 60000 },
       { id: 'consumables', name: '消耗品', icon: '🧻', budget: 20000 },
@@ -647,12 +709,41 @@
       { id: 'entertainment', name: '娯楽費', icon: '🍽️', budget: 12000 }
     ];
 
-    const STORAGE_KEY_TX = 'kakeibo_tx_v2';
-    const STORAGE_KEY_CAT = 'kakeibo_cat_v2';
     const STORAGE_KEY_PAYER = 'kakeibo_default_payer';
 
-    let categories = JSON.parse(localStorage.getItem(STORAGE_KEY_CAT)) || DEFAULT_CATEGORIES;
-    let transactions = JSON.parse(localStorage.getItem(STORAGE_KEY_TX)) || [];
+    let categories = [...DEFAULT_CATEGORIES];
+    let transactions = [];
+
+    function setSyncStatus(connected, msg) {
+      const dot = document.getElementById('syncDot');
+      const txt = document.getElementById('syncStatusText');
+      if (dot) dot.classList.toggle('ok', connected);
+      if (txt) txt.textContent = msg;
+    }
+
+    db.collection('settings').doc('budgets').onSnapshot(doc => {
+      if (doc.exists && Array.isArray(doc.data().categories)) {
+        categories = doc.data().categories;
+      } else {
+        db.collection('settings').doc('budgets').set({ categories: DEFAULT_CATEGORIES });
+      }
+      renderHome();
+      renderSettings();
+    }, err => {
+      setSyncStatus(false, '同期エラー: ' + err.message);
+    });
+
+    db.collection('transactions').onSnapshot(snapshot => {
+      transactions = snapshot.docs.map(doc => ({
+        docId: doc.id,
+        ...doc.data()
+      }));
+      setSyncStatus(true, 'クラウド同期中（ふたりのiPhoneでリアルタイム共有されます）');
+      renderHome();
+      renderHistory();
+    }, err => {
+      setSyncStatus(false, '同期エラー: ' + err.message);
+    });
 
     function getTodayStr() {
       const d = new Date();
@@ -689,7 +780,7 @@
     let historyOffset = 0;
     let historyFilter = 'all';
 
-    let editingTxId = null;
+    let editingDocId = null;
     let amountStr = '0';
     let selectedCatId = categories[0].id;
     let selectedPayer = localStorage.getItem(STORAGE_KEY_PAYER) || '亮介';
@@ -715,13 +806,14 @@
       categories.forEach(cat => {
         const spent = transactions
           .filter(t => t.categoryId === cat.id && inCycle(t.date, cycle))
-          .reduce((sum, t) => sum + t.amount, 0);
+          .reduce((sum, t) => sum + Number(t.amount || 0), 0);
         const remain = cat.budget - spent;
         const pct = cat.budget > 0 ? Math.min(100, Math.round((spent / cat.budget) * 100)) : 0;
         const isOver = remain < 0;
 
         const el = document.createElement('div');
         el.className = 'card cat-card';
+        el.dataset.cat = cat.id;
         el.onclick = () => openExpenseModal(cat.id);
         el.innerHTML = `
           <div class="cat-top">
@@ -757,9 +849,9 @@
       const items = transactions
         .filter(t => inCycle(t.date, cycle))
         .filter(t => historyFilter === 'all' || t.categoryId === historyFilter)
-        .sort((a, b) => b.date.localeCompare(a.date) || b.id - a.id);
+        .sort((a, b) => b.date.localeCompare(a.date) || (b.createdAt || 0) - (a.createdAt || 0));
 
-      const total = items.reduce((sum, t) => sum + t.amount, 0);
+      const total = items.reduce((sum, t) => sum + Number(t.amount || 0), 0);
       document.getElementById('historySummary').textContent = `表示中の合計：¥${total.toLocaleString()}（${items.length}件）`;
 
       const list = document.getElementById('historyList');
@@ -771,7 +863,7 @@
       list.innerHTML = items.map(t => {
         const cat = categories.find(c => c.id === t.categoryId) || { icon: '💸', name: '不明' };
         return `
-          <div class="tx-item" onclick="editExpense(${t.id})">
+          <div class="tx-item" onclick="editExpense('${t.docId}')">
             <div class="tx-left">
               <div class="cat-icon" style="width:38px;height:38px;font-size:18px;">${cat.icon}</div>
               <div>
@@ -779,7 +871,7 @@
                 <div class="tx-meta">${t.date} ・ ${t.payer}</div>
               </div>
             </div>
-            <div class="tx-amount">¥${t.amount.toLocaleString()}</div>
+            <div class="tx-amount">¥${Number(t.amount || 0).toLocaleString()}</div>
           </div>
         `;
       }).join('');
@@ -801,6 +893,7 @@
 
     function renderSettings() {
       const wrap = document.getElementById('budgetInputs');
+      if (!wrap) return;
       wrap.innerHTML = categories.map(c => `
         <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;">
           <span style="font-size:14px;font-weight:600;">${c.icon} ${c.name}</span>
@@ -809,14 +902,14 @@
       `).join('');
     }
 
-    function saveBudgets() {
-      categories.forEach(c => {
-        const val = parseInt(document.getElementById('budget-' + c.id).value, 10);
-        if (!isNaN(val) && val >= 0) c.budget = val;
+    async function saveBudgets() {
+      const updated = categories.map(c => {
+        const input = document.getElementById('budget-' + c.id);
+        const val = input ? parseInt(input.value, 10) : c.budget;
+        return { ...c, budget: (!isNaN(val) && val >= 0) ? val : c.budget };
       });
-      localStorage.setItem(STORAGE_KEY_CAT, JSON.stringify(categories));
-      alert('予算を保存しました');
-      renderHome();
+      await db.collection('settings').doc('budgets').set({ categories: updated });
+      alert('予算を保存しました（相手の端末にも自動反映されます）');
     }
 
     function exportCsv() {
@@ -870,7 +963,7 @@
     }
 
     function openExpenseModal(catId = null) {
-      editingTxId = null;
+      editingDocId = null;
       amountStr = '0';
       selectedCatId = catId || categories[0].id;
       document.getElementById('modalTitle').textContent = '支出を入力';
@@ -884,14 +977,14 @@
       document.getElementById('expenseOverlay').classList.add('open');
     }
 
-    function editExpense(id) {
-      const tx = transactions.find(t => t.id === id);
+    function editExpense(docId) {
+      const tx = transactions.find(t => t.docId === docId);
       if (!tx) return;
-      editingTxId = id;
+      editingDocId = docId;
       amountStr = String(tx.amount);
       selectedCatId = tx.categoryId;
       document.getElementById('modalTitle').textContent = '支出を編集';
-      document.getElementById('amountDisplay').textContent = '¥' + tx.amount.toLocaleString();
+      document.getElementById('amountDisplay').textContent = '¥' + Number(tx.amount).toLocaleString();
       document.getElementById('expenseDate').value = tx.date;
       document.getElementById('expenseMemo').value = tx.memo || '';
       document.getElementById('deleteTxBtn').style.display = 'block';
@@ -907,7 +1000,7 @@
       document.getElementById('expenseOverlay').classList.remove('open');
     }
 
-    function saveExpense() {
+    async function saveExpense() {
       const amount = parseInt(amountStr, 10);
       if (!amount || amount <= 0) {
         alert('金額を入力してください');
@@ -916,36 +1009,35 @@
       const date = document.getElementById('expenseDate').value || getTodayStr();
       const memo = document.getElementById('expenseMemo').value.trim();
 
-      if (editingTxId) {
-        const idx = transactions.findIndex(t => t.id === editingTxId);
-        if (idx !== -1) {
-          transactions[idx] = { ...transactions[idx], categoryId: selectedCatId, amount, date, payer: selectedPayer, memo };
-        }
-      } else {
-        transactions.push({
-          id: Date.now(),
-          categoryId: selectedCatId,
-          amount,
-          date,
-          payer: selectedPayer,
-          memo
+      const data = {
+        categoryId: selectedCatId,
+        amount,
+        date,
+        payer: selectedPayer,
+        memo,
+        createdAt: Date.now()
+      };
+
+      if (editingDocId) {
+        await db.collection('transactions').doc(editingDocId).update({
+          categoryId: data.categoryId,
+          amount: data.amount,
+          date: data.date,
+          payer: data.payer,
+          memo: data.memo
         });
+      } else {
+        await db.collection('transactions').add(data);
       }
 
-      localStorage.setItem(STORAGE_KEY_TX, JSON.stringify(transactions));
       closeExpenseModal();
-      renderHome();
-      renderHistory();
     }
 
-    function deleteExpense() {
-      if (!editingTxId) return;
+    async function deleteExpense() {
+      if (!editingDocId) return;
       if (!confirm('この記録を削除しますか？')) return;
-      transactions = transactions.filter(t => t.id !== editingTxId);
-      localStorage.setItem(STORAGE_KEY_TX, JSON.stringify(transactions));
+      await db.collection('transactions').doc(editingDocId).delete();
       closeExpenseModal();
-      renderHome();
-      renderHistory();
     }
 
     renderHome();
