@@ -123,12 +123,12 @@
       border-color: #DAE8F7;
     }
     .cat-card[data-cat="mei"] {
-      background: #FEF9EC;
-      border-color: #F9ECC7;
-    }
-    .cat-card[data-cat="entertainment"] {
       background: #F8F1FA;
       border-color: #EEDCF2;
+    }
+    .cat-card[data-cat="entertainment"] {
+      background: #FEF9EC;
+      border-color: #F9ECC7;
     }
 
     .cat-top {
@@ -205,8 +205,8 @@
 
     .cat-card[data-cat="food"] .progress-bar { background: #2D8A6E; }
     .cat-card[data-cat="consumables"] .progress-bar { background: #3B82F6; }
-    .cat-card[data-cat="mei"] .progress-bar { background: #EAB308; }
-    .cat-card[data-cat="entertainment"] .progress-bar { background: #A855F7; }
+    .cat-card[data-cat="mei"] .progress-bar { background: #A855F7; }
+    .cat-card[data-cat="entertainment"] .progress-bar { background: #EAB308; }
 
     .progress-bar.over {
       background: var(--danger) !important;
@@ -438,14 +438,14 @@
       letter-spacing: -0.01em;
     }
 
-    /* カテゴリ枠自体を緑で囲む */
+    /* カテゴリ枠自体を緑の線だけで囲む（中はクリア） */
     .cat-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
       gap: 8px;
       margin-bottom: 12px;
       border: 1.5px solid var(--primary);
-      background: var(--primary-light);
+      background: transparent;
       border-radius: 14px;
       padding: 8px;
     }
@@ -466,8 +466,8 @@
 
     .cat-select-btn.selected {
       border-color: var(--primary);
-      background: var(--primary);
-      color: #FFFFFF;
+      background: var(--primary-light);
+      color: var(--primary);
       font-weight: 800;
     }
 
@@ -488,13 +488,13 @@
       color: var(--text);
     }
 
-    /* 名前欄自体を青で囲む */
+    /* 名前欄自体を青の線だけで囲む（中はクリア） */
     .payer-toggle {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 6px;
       border: 1.5px solid #2563EB;
-      background: #EFF6FF;
+      background: transparent;
       border-radius: 12px;
       padding: 4px;
     }
@@ -510,11 +510,11 @@
       color: var(--text);
     }
 
-    /* 亮介・紗衣の選択中カラー（青系・反転） */
+    /* 亮介・紗衣の選択中カラー（薄い青） */
     .payer-btn.selected {
       border-color: #2563EB;
-      background: #2563EB;
-      color: #FFFFFF;
+      background: #EFF6FF;
+      color: #2563EB;
       font-weight: 800;
     }
 
